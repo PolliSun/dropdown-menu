@@ -1,0 +1,22 @@
+#root {
+  width: 100%;
+}
+
+.app {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 30px;
+}
+
+.dropdown__button {
+  display: flex;
+  background-color: #676767;
+  border-radius: 5px;
+  padding: 7px 10px;
+  width: 36px;
+}
+.dropdown__button:hover,
+.dropdown__button_active {
+  background-color: #755a5a;
+}
