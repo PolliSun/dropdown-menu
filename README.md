@@ -1,69 +1,62 @@
-# React + TypeScript + Vite
+# Dropdown-menu
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Описание
 
-Currently, two official plugins are available:
+Компонент DropdownMenu с поддержкой четырёх позиций и динамической подстройкой при скролле или исчезновении триггера из вьюпорта.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Основной контент](screenshots/screenshot_maincontent.jpg)
 
-## Expanding the ESLint configuration
+## Стек
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **HTML5**
+- **CSS3**
+- **React**
+- **JavaScript**
+- **TypeScript**
+- **Vite**
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Структура проекта
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- `src/ `— исходные файлы проекта.
+- `src/components/` — папка с JSX компонентами.
+- `index.html` — HTML-файл главной страницы.
+- `src/main.tsx` —  файл с основным кодом.
+- `src/index.css` —  файл с основным кодом CSS.
+- `src/hooks/` —  папка с хуками проекта.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## Инструкция по запуску
+
+1. Скачайте или клонируйте репозиторий.
+2. Выполните команды в терминале
+```
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+#### Ссылка на репозиторий:
+```https://github.com/PolliSun/dropdown-menu.git```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x';
-import reactDom from 'eslint-plugin-react-dom';
+### Дополнительные команды
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+1. ```npm run format``` - – автоматически форматирует весь код проекта в соответствии с настройками prettier.
+2. ```npm run lint``` - проверяет код на соответствие правилам eslint, выявляет ошибки и предупреждения.
+
+## Реализованный функционал
+
+- ```DropdownMenu``` автоматически умеет определять сторону открытия контента и раскрывать его по клику в ту сторону, где будет больше места относительно триггера.
+- ```DropdownMenu``` триггер может быть любым элементом интерфейса. Кнопкой, блоком, картинкой.
+- Клик снаружи или повторный клик на триггер закрывают активный дропдаун.
+- Всего один активный ```DropdownMenu```. Если открывается другой то текущий будет закрыт.
+- Если при скролле страницы дропдауну не хватает места для отрисовки, то он перерисоваться в новое для корректного отображения.
+- При выходе элемента триггера из вьюпорта дропдаун скрывается, а при появлении отображать снова.
+- Клик на пункт меню дропдауна вызывает соответствующий ему колбэк и после закрывать дропдаун. Результат работы колбека можно увидеть в консоли.
+
+## Что сделано
+
+- Добавила основной компонент ```DropdownMenu```.
+- Добавила хук ```useClickOutside``` который отвечает за работу клика вне элемента.
+- Добавила хук ```useDropdownPosition``` который отвечает за позиционирование и видимость дропдауна. 
+- Для иконок использовала библиотеку ```feather-icons```.
+- В проекте настроила code и style линтинг с помощью eslint и prettier.
+
+### Сделано в рамках тестового задания.
