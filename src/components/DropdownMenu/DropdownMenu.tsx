@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import styles from './DropdownMenu.module.css';
 import { DropdownMenuItem } from '../DropdownItem/DropdownMenuItem';
@@ -12,28 +12,18 @@ type DropdownMenuProps = {
 
 export const DropdownMenu = ({ items, trigger }: DropdownMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const { position, visible, dropdownRef, triggerRef, calculatePosition } =
-    useDropdownPosition();
+  const [selectedLabel, setSelectedLabel] = useState<string | null>(null);
+  const { position, visible, dropdownRef, triggerRef } = useDropdownPosition();
 
-  useClickOutside(() => {
-    if (isOpen) {
-      setIsOpen(false);
-    }
-  }, dropdownRef);
-
-  useEffect(() => {
-    if (isOpen && dropdownRef.current) {
-      calculatePosition();
-    }
-  }, [isOpen, calculatePosition, dropdownRef]);
+  useClickOutside(() => setIsOpen(false), dropdownRef, triggerRef);
 
   const handleClickItem = (label: string) => {
+    setSelectedLabel(label);
     setIsOpen(false);
-    console.log(label);
   };
 
   const handleToggleDropdown = () => {
-    setIsOpen(!isOpen);
+    setIsOpen(prev => !prev);
   };
 
   return (
@@ -51,6 +41,7 @@ export const DropdownMenu = ({ items, trigger }: DropdownMenuProps) => {
               key={item.label}
               item={item}
               onClickItem={handleClickItem}
+              selected={selectedLabel === item.label}
             />
           ))}
         </ul>

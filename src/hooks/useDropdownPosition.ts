@@ -1,8 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { DropdownPosition } from '../utils/types';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import { DropdownPosition } from '../utils/types';
 
 export function useDropdownPosition() {
-  const [position, setPosition] = useState<DropdownPosition>('bottom-right');
+  const [position, setPosition] = useState<DropdownPosition>(
+    DropdownPosition.BOTTOM_RIGHT
+  );
   const [visible, setVisible] = useState(true);
 
   const dropdownRef = useRef<HTMLUListElement>(null);
@@ -25,20 +33,24 @@ export function useDropdownPosition() {
     const fitsBottom = placeBottom >= dropdownRect.height;
     const fitsTop = placeTop >= dropdownRect.height;
 
-    let newPosition: DropdownPosition = 'bottom-right';
+    let newPosition: DropdownPosition = DropdownPosition.BOTTOM_RIGHT;
 
     if (fitsBottom && fitsRight) {
-      newPosition = 'bottom-right';
+      newPosition = DropdownPosition.BOTTOM_RIGHT;
     } else if (fitsBottom && fitsLeft) {
-      newPosition = 'bottom-left';
+      newPosition = DropdownPosition.BOTTOM_LEFT;
     } else if (fitsTop && fitsRight) {
-      newPosition = 'top-right';
+      newPosition = DropdownPosition.TOP_RIGHT;
     } else if (fitsTop && fitsLeft) {
-      newPosition = 'top-left';
+      newPosition = DropdownPosition.TOP_LEFT;
     }
 
     setPosition(newPosition);
   }, []);
+
+  useLayoutEffect(() => {
+    calculatePosition();
+  });
 
   useEffect(() => {
     if (!triggerRef.current) return;
@@ -64,5 +76,5 @@ export function useDropdownPosition() {
     };
   }, [calculatePosition]);
 
-  return { position, visible, dropdownRef, triggerRef, calculatePosition };
+  return { position, visible, dropdownRef, triggerRef };
 }

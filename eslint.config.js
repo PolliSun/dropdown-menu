@@ -31,7 +31,12 @@ export default [
     rules: {
       'no-unused-vars': 'warn',
       'no-undef': 'error',
-      '@typescript-eslint/no-unused-vars': ['warn'],
+      '@typescript-eslint/no-unused-vars': [
+        'warn',
+        {
+          enums: false,
+        },
+      ],
       'react/jsx-uses-react': 'warn',
       'react/jsx-uses-vars': 'warn',
       'react-hooks/rules-of-hooks': 'error',
