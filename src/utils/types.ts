@@ -5,8 +5,9 @@ export type Item = {
   icon: ReactNode;
 };
 
-export type DropdownPosition =
-  | 'bottom-right'
-  | 'top-right'
-  | 'bottom-left'
-  | 'top-left';
+export enum DropdownPosition {
+  BOTTOM_RIGHT = 'bottom-right',
+  BOTTOM_LEFT = 'bottom-left',
+  TOP_RIGHT = 'top-right',
+  TOP_LEFT = 'top-left',
+}

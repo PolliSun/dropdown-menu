@@ -11,6 +11,9 @@
 .item:hover {
   background-color: #3d3637;
 }
+.item__selected {
+  background-color: #755a5a;
+}
 
 .item__label {
   font-size: 14px;
